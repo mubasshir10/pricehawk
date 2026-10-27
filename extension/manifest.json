@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Property Compare Capture",
+  "version": "0.1.0",
+  "description": "Sends the property listings you are looking at to your local Property Compare dashboard. Nothing leaves your computer.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:3001/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Property Compare",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.99acres.com/*",
+        "https://*.magicbricks.com/*",
+        "https://*.housing.com/*",
+        "https://*.nobroker.in/*",
+        "https://*.squareyards.com/*",
+        "https://*.commonfloor.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://localhost:3001/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
